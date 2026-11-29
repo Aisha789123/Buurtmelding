@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buurtmelding Amsterdam</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Buurtmelding</h1>
+    <p>Zie je iets kapots of vies op straat? Meld het hier.</p>
+  </header>
+
+  <main>
+    <div id="map"></div>
+
+    <aside>
+      <form id="meldForm">
+        <h2>Nieuwe melding</h2>
+        <p id="placeHint">Klik op de kaart waar het probleem is.</p>
+
+        <label>Wat is er aan de hand?
+          <select id="category"></select>
+        </label>
+
+        <label>Beschrijving
+          <textarea id="description" rows="3" maxlength="500" placeholder="Bijvoorbeeld: lantaarnpaal brandt al een week niet"></textarea>
+        </label>
+
+        <button type="submit">Melding versturen</button>
+        <p id="formMessage"></p>
+      </form>
+
+      <h2>Meldingen</h2>
+      <select id="filter">
+        <option value="">Alle statussen</option>
+        <option value="nieuw">Nieuw</option>
+        <option value="in_behandeling">In behandeling</option>
+        <option value="afgehandeld">Afgehandeld</option>
+        <option value="heropend">Heropend</option>
+        <option value="afgewezen">Afgewezen</option>
+      </select>
+      <ul id="list"></ul>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
